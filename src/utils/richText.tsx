@@ -1,7 +1,7 @@
 import React from 'react';
 
 const TOKEN_REGEX =
-  /(`[^`]+`|\*\*[^*]+\*\*|\[term:[^\]]+\]|\[err:[^\]]+\])/g;
+  /(`[^`]+`|\*\*[^*]+\*\*|\*(?!\s)[^*]+(?<!\s)\*|\[term:[^\]]+\]|\[err:[^\]]+\])/g;
 
 export function renderRichText(text: string): React.ReactNode {
   const parts = text.split(TOKEN_REGEX);
@@ -28,6 +28,14 @@ export function renderRichText(text: string): React.ReactNode {
         >
           {part.slice(2, -2)}
         </strong>
+      );
+    }
+
+    if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
+      return (
+        <em key={index} className="italic opacity-95">
+          {renderRichText(part.slice(1, -1))}
+        </em>
       );
     }
 
