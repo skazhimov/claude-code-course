@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import { ALL_LEVELS } from '../content/levels/index.ts';
 import { CHARACTERS } from '../content/characters.ts';
+import { CharacterAvatar } from './CharacterAvatar.tsx';
 import { useCourse } from '../state/CourseContext.tsx';
 import {
   getLevelCompletionStats,
@@ -136,11 +137,7 @@ export function CourseMap({ onNavigate, lockedNotice }: CourseMapProps) {
               key={id}
               className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900"
             >
-              <div
-                className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br text-base font-extrabold text-white shadow-sm ${ch.avatarBg}`}
-              >
-                {ch.avatarInitials}
-              </div>
+              <CharacterAvatar id={id} size="lg" />
               <div>
                 <div className="text-sm font-bold text-slate-900 dark:text-white">{ch.name}</div>
                 <div className="text-xs text-slate-500 dark:text-slate-400">{ch.role}</div>

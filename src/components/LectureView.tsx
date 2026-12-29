@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import type { Lecture, LectureBlock, LevelData } from '../types/course.ts';
 import { CHARACTERS } from '../content/characters.ts';
+import { CharacterAvatar } from './CharacterAvatar.tsx';
 import { useCourse } from '../state/CourseContext.tsx';
 import {
   getLevelTasksForLecture,
@@ -56,11 +57,7 @@ function renderBlock(block: LectureBlock, idx: number) {
           key={idx}
           className={`my-4 flex gap-3.5 rounded-2xl border p-4 ${ch.accentBg} ${ch.accentBorder}`}
         >
-          <div
-            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br text-sm font-extrabold text-white shadow-sm ${ch.avatarBg}`}
-          >
-            {ch.avatarInitials}
-          </div>
+          <CharacterAvatar id={block.speaker} size="md" />
           <div className="min-w-0 flex-1">
             <div className="mb-1 flex items-baseline gap-2">
               <span className={`text-sm font-bold ${ch.nameColor}`}>{ch.name}</span>
