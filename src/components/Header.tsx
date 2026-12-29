@@ -25,7 +25,7 @@ export function Header({ onNavigateHome, onOpenProgress }: HeaderProps) {
               Claude Code с нуля
             </div>
             <div className="hidden text-[11px] font-medium text-slate-500 dark:text-slate-400 sm:block">
-              Бесплатный интерактивный курс
+              Интерактивный курс
             </div>
           </div>
         </button>

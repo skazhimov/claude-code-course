@@ -144,7 +144,7 @@ function AppContent() {
       />
       <main className="pb-16">{page}</main>
       <footer className="border-t border-slate-200 py-6 text-center text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
-        «Claude Code с нуля» — бесплатный учебный курс · Весь прогресс хранится локально в браузере
+        «Claude Code с нуля» — учебный интерактивный курс · Весь прогресс хранится локально в браузере
       </footer>
       <ProgressModal open={progressModalOpen} onClose={() => setProgressModalOpen(false)} />
     </div>

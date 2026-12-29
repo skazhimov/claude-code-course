@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Бесплатный интерактивный курс «Claude Code с нуля» для новичков",
+  "description": "Интерактивный курс «Claude Code с нуля» для ручных тестировщиков и новичков",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
