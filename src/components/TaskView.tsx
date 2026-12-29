@@ -47,7 +47,7 @@ export function TaskView({ level, task, onNavigate }: TaskViewProps) {
   };
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-8">
       <div className="mb-5 flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
         <button type="button" onClick={() => onNavigate('#/')} className="hover:text-indigo-600 dark:hover:text-indigo-400">
           Курс

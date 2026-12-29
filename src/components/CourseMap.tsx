@@ -69,7 +69,7 @@ export function CourseMap({ onNavigate, lockedNotice }: CourseMapProps) {
   const nextAction = getNextAction(progress, ALL_LEVELS);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    <div className="mx-auto max-w-[1360px] px-4 py-8 sm:px-8">
       {lockedNotice && (
         <div className="mb-6 flex items-center gap-2.5 rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-900 dark:border-amber-800/70 dark:bg-amber-950/40 dark:text-amber-200">
           <Lock className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
@@ -79,7 +79,7 @@ export function CourseMap({ onNavigate, lockedNotice }: CourseMapProps) {
 
       {/* Hero */}
       <section className="relative overflow-hidden rounded-3xl border border-indigo-200/70 bg-gradient-to-br from-indigo-600 via-violet-600 to-slate-900 p-7 text-white shadow-xl shadow-indigo-950/15 sm:p-10">
-        <div className="relative z-10 max-w-3xl">
+        <div className="relative z-10 max-w-4xl">
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold backdrop-blur">
             <Sparkles className="h-3.5 w-3.5 text-amber-300" />
             Интерактивный курс для ручных тестировщиков и новичков в ИИ · Без кода и автоматизации

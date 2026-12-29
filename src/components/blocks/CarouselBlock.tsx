@@ -34,19 +34,19 @@ function SlideMockup({ slide }: { slide: CarouselSlide }) {
                 <FolderTree className="h-3 w-3" /> Файлы
               </div>
               <div className="space-y-1 font-mono text-[11px]">
-                <div className="text-amber-300">index.html</div>
-                <div className="text-sky-300">style.css</div>
-                <div className="rounded bg-indigo-600/30 px-1 text-indigo-200">app.js</div>
-                <div className="text-slate-400">README.md</div>
+                <div className="text-amber-300">spec.md</div>
+                <div className="rounded bg-indigo-600/30 px-1 text-indigo-200">checklist.md</div>
+                <div className="text-sky-300">test-cases.md</div>
+                <div className="text-slate-400">error-log.txt</div>
               </div>
             </div>
             <div className="col-span-8 flex flex-col">
               <div className="flex-1 border-b border-slate-700 p-2.5">
                 <div className="mb-1 flex items-center gap-1 font-mono text-[10px] uppercase text-slate-400">
-                  <FileCode2 className="h-3 w-3" /> Редактор · app.js
+                  <FileCode2 className="h-3 w-3" /> Редактор · checklist.md
                 </div>
                 <pre className="font-mono text-[11px] leading-relaxed text-emerald-300">
-                  {(slide.lines ?? ['const cups = 2;', 'function addCoffee() {', '  return cups + 1;', '}']).join('\n')}
+                  {(slide.lines ?? ['# Чек-лист: Счётчик кофе', '- [ ] 0 чашек при старте', '- [ ] 3 чашки — норма']).join('\n')}
                 </pre>
               </div>
               <div className="bg-slate-950 p-2.5">
@@ -70,7 +70,7 @@ function SlideMockup({ slide }: { slide: CarouselSlide }) {
               <MessageSquare className="h-3.5 w-3.5" /> Обычный чат
             </div>
             <div className="space-y-1.5 text-[11px] text-slate-400">
-              <div className="rounded bg-slate-700/60 p-2">«Вот кусок кода. Скопируй сам в index.html...»</div>
+              <div className="rounded bg-slate-700/60 p-2">«Вставь сюда текст ТЗ и лог вручную...»</div>
               <div className="text-rose-300">Не видит папку проекта и не запускает проверки</div>
             </div>
           </div>
@@ -79,9 +79,9 @@ function SlideMockup({ slide }: { slide: CarouselSlide }) {
               <Bot className="h-3.5 w-3.5" /> Claude Code (агент)
             </div>
             <div className="space-y-1.5 font-mono text-[11px] text-emerald-100">
-              <div>✓ прочитал index.html, app.js</div>
+              <div>✓ прочитал spec.md, error-log.txt</div>
               <div>✓ спросил разрешение на правку</div>
-              <div>✓ обновил файлы и проверил запуск</div>
+              <div>✓ обновил отчёт и проверил факты</div>
             </div>
           </div>
         </div>

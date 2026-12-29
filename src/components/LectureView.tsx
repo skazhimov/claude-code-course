@@ -67,7 +67,7 @@ function renderBlock(block: LectureBlock, idx: number) {
                 </span>
               )}
             </div>
-            <div className={`text-[15px] leading-relaxed ${ch.accentText}`}>
+            <div className={`text-base leading-relaxed ${ch.accentText}`}>
               {renderRichText(block.text)}
             </div>
           </div>
@@ -79,7 +79,7 @@ function renderBlock(block: LectureBlock, idx: number) {
       return (
         <p
           key={idx}
-          className="my-3.5 text-[15px] leading-relaxed text-slate-700 dark:text-slate-300"
+          className="my-3.5 text-base leading-relaxed text-slate-700 dark:text-slate-300"
         >
           {renderRichText(block.text)}
         </p>
@@ -189,7 +189,7 @@ export function LectureView({ level, lecture, onNavigate }: LectureViewProps) {
   const testUnlocked = isLevelTestUnlocked(level, progress);
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-8">
       <div className="mb-5 flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
         <button type="button" onClick={() => onNavigate('#/')} className="hover:text-indigo-600 dark:hover:text-indigo-400">
           Курс
@@ -206,7 +206,7 @@ export function LectureView({ level, lecture, onNavigate }: LectureViewProps) {
         <span className="text-slate-800 dark:text-slate-200">Лекция {lecture.order}</span>
       </div>
 
-      <article className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-10">
+      <article className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-8 lg:p-10">
         <div className="mb-6 border-b border-slate-200 pb-6 dark:border-slate-800">
           <div className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wide text-indigo-600 dark:text-indigo-400">
             <span>Уровень {level.number} · Лекция {lecture.order}</span>
