@@ -268,9 +268,11 @@ export function CarouselBlock({ block }: { block: CarouselProps }) {
   const [index, setIndex] = useState(0);
   const slides = block.slides;
   const current = slides[index];
+  const isFirst = index === 0;
+  const isLast = index === slides.length - 1;
 
-  const prev = () => setIndex((i) => (i === 0 ? slides.length - 1 : i - 1));
-  const next = () => setIndex((i) => (i === slides.length - 1 ? 0 : i + 1));
+  const prev = () => setIndex((i) => Math.max(0, i - 1));
+  const next = () => setIndex((i) => Math.min(slides.length - 1, i + 1));
 
   return (
     <div className="my-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
@@ -283,49 +285,64 @@ export function CarouselBlock({ block }: { block: CarouselProps }) {
         </div>
       </div>
 
-      <div className="p-5">
-        <SlideMockup slide={current} />
+      <div className="p-4 sm:p-6">
+        <h4 className="mb-3 text-center text-base font-bold text-slate-900 dark:text-white">
+          {current.title}
+        </h4>
 
-        <div className="mt-4">
-          <h4 className="text-base font-bold text-slate-900 dark:text-white">{current.title}</h4>
-          <p className="mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-            {renderRichText(current.caption)}
-          </p>
-        </div>
-
-        <div className="mt-4 flex items-center justify-between">
+        <div className="flex items-center gap-2.5 sm:gap-4">
           <button
             type="button"
             onClick={prev}
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+            disabled={isFirst}
+            aria-label="Предыдущий слайд"
+            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition sm:h-11 sm:w-11 ${
+              isFirst
+                ? 'cursor-not-allowed bg-slate-200/70 text-slate-400/50 dark:bg-slate-800/45 dark:text-slate-600'
+                : 'bg-indigo-100 text-indigo-600 hover:scale-105 hover:bg-indigo-200 active:scale-95 dark:bg-indigo-500/20 dark:text-indigo-400 dark:hover:bg-indigo-500/35 dark:hover:text-indigo-300'
+            }`}
           >
-            <ChevronLeft className="h-4 w-4" /> Назад
+            <ChevronLeft className="h-5 w-5 sm:h-6 sm:w-6" strokeWidth={2.5} />
           </button>
 
-          <div className="flex items-center gap-1.5">
-            {slides.map((_, i) => (
-              <button
-                key={i}
-                type="button"
-                aria-label={`Слайд ${i + 1}`}
-                onClick={() => setIndex(i)}
-                className={`h-2 rounded-full transition-all ${
-                  i === index
-                    ? 'w-6 bg-indigo-600 dark:bg-indigo-400'
-                    : 'w-2 bg-slate-300 hover:bg-slate-400 dark:bg-slate-700 dark:hover:bg-slate-600'
-                }`}
-              />
-            ))}
+          <div className="min-w-0 flex-1">
+            <SlideMockup slide={current} />
           </div>
 
           <button
             type="button"
             onClick={next}
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+            disabled={isLast}
+            aria-label="Следующий слайд"
+            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition sm:h-11 sm:w-11 ${
+              isLast
+                ? 'cursor-not-allowed bg-slate-200/70 text-slate-400/50 dark:bg-slate-800/45 dark:text-slate-600'
+                : 'bg-indigo-100 text-indigo-600 hover:scale-105 hover:bg-indigo-200 active:scale-95 dark:bg-indigo-500/20 dark:text-indigo-400 dark:hover:bg-indigo-500/35 dark:hover:text-indigo-300'
+            }`}
           >
-            Далее <ChevronRight className="h-4 w-4" />
+            <ChevronRight className="h-5 w-5 sm:h-6 sm:w-6" strokeWidth={2.5} />
           </button>
         </div>
+
+        <div className="mt-4 flex items-center justify-center gap-2">
+          {slides.map((_, i) => (
+            <button
+              key={i}
+              type="button"
+              aria-label={`Слайд ${i + 1}`}
+              onClick={() => setIndex(i)}
+              className={`h-2 w-2 rounded-full transition-all ${
+                i === index
+                  ? 'scale-125 bg-indigo-600 dark:bg-indigo-400'
+                  : 'bg-slate-300 hover:bg-slate-400 dark:bg-slate-700 dark:hover:bg-slate-500'
+              }`}
+            />
+          ))}
+        </div>
+
+        <p className="mt-3 px-2 text-center text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:px-10">
+          {renderRichText(current.caption)}
+        </p>
       </div>
     </div>
   );
