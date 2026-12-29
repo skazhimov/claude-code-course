@@ -82,13 +82,13 @@ export function CourseMap({ onNavigate, lockedNotice }: CourseMapProps) {
         <div className="relative z-10 max-w-3xl">
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold backdrop-blur">
             <Sparkles className="h-3.5 w-3.5 text-amber-300" />
-            Бесплатный курс для новичков в нейросетях · Строгий квест
+            Бесплатный курс для ручных тестировщиков и новичков в ИИ · Без кода и автоматизации
           </div>
           <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
             Claude Code с нуля — от первого запуска до AI-разработчика
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-indigo-100 sm:text-base">
-            Учись на живых диалогах стажёра Саши и наставников Игоря и Киры. Все задания проходят прямо в браузерном симуляторе — без оплаты, установок и регистрации.
+            Освой Claude Code без программирования и опыта в автоматизации: тестирование требований, чек-листы, баг-репорты и безопасная работа с файлами. Всё проходит в браузерном симуляторе — бесплатно и без установок.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
