@@ -84,7 +84,7 @@ function AssembleMode({
                 className={`flex items-start justify-between gap-3 rounded-xl border p-3.5 text-left transition ${
                   active
                     ? 'border-indigo-500 bg-indigo-50/80 text-indigo-950 dark:border-indigo-500 dark:bg-indigo-950/40 dark:text-indigo-100'
-                    : 'border-slate-200 bg-slate-50/60 text-slate-800 hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800/50 dark:text-slate-200 dark:hover:border-slate-600'
+                    : 'border-slate-200 bg-slate-50/60 text-slate-800 hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800/50 dark:text-slate-200 dark:hover:border-slate-600 dark:hover:bg-slate-800'
                 }`}
               >
                 <div className="flex items-start gap-3">

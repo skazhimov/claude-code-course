@@ -288,8 +288,8 @@ export function LectureView({ level, lecture, onNavigate }: LectureViewProps) {
                   onClick={() => onNavigate(`#/level/${level.number}/task/${task.id}`)}
                   className={`flex flex-col rounded-2xl border p-4 text-left transition ${
                     solved
-                      ? 'border-emerald-300 bg-emerald-50/60 dark:border-emerald-800/70 dark:bg-emerald-950/25'
-                      : 'border-slate-200 bg-slate-50/70 hover:border-indigo-400 hover:bg-white dark:border-slate-700 dark:bg-slate-800/50 dark:hover:border-indigo-500'
+                      ? 'border-emerald-300 bg-emerald-50/60 hover:border-emerald-400 dark:border-emerald-800/70 dark:bg-emerald-950/25 dark:hover:border-emerald-700 dark:hover:bg-emerald-950/45'
+                      : 'border-slate-200 bg-slate-50/70 hover:border-indigo-400 hover:bg-white dark:border-slate-700 dark:bg-slate-800/50 dark:hover:border-indigo-500 dark:hover:bg-slate-800'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -335,7 +335,7 @@ export function LectureView({ level, lecture, onNavigate }: LectureViewProps) {
           <button
             type="button"
             onClick={() => onNavigate(`#/level/${level.number}/lecture/${prevLecture.id}`)}
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
           >
             <ArrowLeft className="h-4 w-4" /> Лекция {prevLecture.order}
           </button>
@@ -343,7 +343,7 @@ export function LectureView({ level, lecture, onNavigate }: LectureViewProps) {
           <button
             type="button"
             onClick={() => onNavigate(`#/level/${level.number}`)}
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
           >
             <ArrowLeft className="h-4 w-4" /> К списку лекций
           </button>

@@ -129,7 +129,7 @@ export function ProgressModal({ open, onClose }: ProgressModalProps) {
             type="button"
             onClick={handleImport}
             disabled={!importText.trim()}
-            className="mt-2 inline-flex items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 px-3.5 py-2 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-100 disabled:opacity-40 dark:border-indigo-800 dark:bg-indigo-950/50 dark:text-indigo-300"
+            className="mt-2 inline-flex items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 px-3.5 py-2 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-100 disabled:opacity-40 dark:border-indigo-800 dark:bg-indigo-950/50 dark:text-indigo-300 dark:hover:bg-indigo-900/60"
           >
             <Upload className="h-3.5 w-3.5" /> Восстановить прогресс
           </button>
@@ -152,7 +152,7 @@ export function ProgressModal({ open, onClose }: ProgressModalProps) {
             <button
               type="button"
               onClick={() => setConfirmReset(true)}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-rose-600 hover:text-rose-700 dark:text-rose-400"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-rose-600 hover:text-rose-700 dark:text-rose-400 dark:hover:text-rose-300"
             >
               <Trash2 className="h-3.5 w-3.5" /> Сбросить весь прогресс
             </button>

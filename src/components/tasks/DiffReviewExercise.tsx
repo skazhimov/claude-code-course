@@ -124,7 +124,7 @@ export function DiffReviewExercise({ task, alreadySolved, onSolved }: Props) {
                   className={`flex w-full items-start gap-3 rounded-xl border p-3 text-left text-sm transition ${
                     active
                       ? 'border-indigo-500 bg-indigo-50 text-indigo-950 dark:border-indigo-500 dark:bg-indigo-950/40 dark:text-indigo-100'
-                      : 'border-slate-200 bg-slate-50/70 text-slate-800 hover:border-slate-300 dark:border-slate-700 dark:bg-slate-800/50 dark:text-slate-200'
+                      : 'border-slate-200 bg-slate-50/70 text-slate-800 hover:border-slate-300 hover:bg-slate-100/70 dark:border-slate-700 dark:bg-slate-800/50 dark:text-slate-200 dark:hover:border-slate-500 dark:hover:bg-slate-800'
                   }`}
                 >
                   <span

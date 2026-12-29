@@ -174,7 +174,7 @@ export function CourseMap({ onNavigate, lockedNotice }: CourseMapProps) {
                 onClick={() => unlocked && onNavigate(`#/level/${level.number}`)}
                 className={`group flex flex-col rounded-2xl border p-6 text-left transition ${
                   unlocked
-                    ? 'border-slate-200 bg-white shadow-sm hover:-translate-y-0.5 hover:border-indigo-400 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-indigo-500'
+                    ? 'border-slate-200 bg-white shadow-sm hover:-translate-y-0.5 hover:border-indigo-400 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-indigo-500 dark:hover:bg-slate-800/80'
                     : 'cursor-not-allowed border-slate-200/80 bg-slate-100/80 opacity-75 dark:border-slate-800 dark:bg-slate-900/50'
                 }`}
               >
@@ -300,7 +300,7 @@ export function CourseMap({ onNavigate, lockedNotice }: CourseMapProps) {
                 <button
                   type="button"
                   onClick={() => setExpandedRoadmapId(expanded ? null : level.id)}
-                  className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-500 dark:text-indigo-400"
+                  className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-500 dark:text-indigo-400 dark:hover:text-indigo-300"
                 >
                   {expanded ? 'Скрыть темы' : 'Посмотреть темы'}
                   {expanded ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}

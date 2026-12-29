@@ -162,7 +162,7 @@ export function LevelTestView({ level, onNavigate }: LevelTestViewProps) {
                   const isRightOpt = opt.id === q.correctOptionId;
 
                   let cls =
-                    'border-slate-200 bg-slate-50/70 text-slate-800 hover:border-slate-300 dark:border-slate-700 dark:bg-slate-800/50 dark:text-slate-200';
+                    'border-slate-200 bg-slate-50/70 text-slate-800 hover:border-slate-300 hover:bg-slate-100/70 dark:border-slate-700 dark:bg-slate-800/50 dark:text-slate-200 dark:hover:border-slate-500 dark:hover:bg-slate-800';
                   if (submitted) {
                     if (isRightOpt) {
                       cls =

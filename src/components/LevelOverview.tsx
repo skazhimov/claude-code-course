@@ -178,7 +178,7 @@ export function LevelOverview({ level, onNavigate }: LevelOverviewProps) {
                           solved
                             ? 'border-emerald-200 bg-emerald-50/70 dark:border-emerald-800/60 dark:bg-emerald-950/25'
                             : unlocked
-                              ? 'border-slate-200 bg-slate-50 hover:border-indigo-400 dark:border-slate-700 dark:bg-slate-800/60 dark:hover:border-indigo-500'
+                              ? 'border-slate-200 bg-slate-50 hover:border-indigo-400 dark:border-slate-700 dark:bg-slate-800/60 dark:hover:border-indigo-500 dark:hover:bg-slate-800'
                               : 'cursor-not-allowed border-slate-200/70 bg-slate-100 dark:border-slate-800 dark:bg-slate-800/30'
                         }`}
                       >
