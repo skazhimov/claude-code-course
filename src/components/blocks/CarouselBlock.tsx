@@ -2,8 +2,6 @@ import { useState } from 'react';
 import {
   ChevronLeft,
   ChevronRight,
-  FolderTree,
-  FileCode2,
   Terminal,
   ShieldAlert,
   Sparkles,
@@ -19,42 +17,119 @@ type CarouselProps = Extract<LectureBlock, { type: 'carousel' }>;
 
 function SlideMockup({ slide }: { slide: CarouselSlide }) {
   switch (slide.visual) {
-    case 'vscode-layout':
+    case 'claude-app-layout':
       return (
-        <div className="overflow-hidden rounded-xl border border-slate-700 bg-slate-900 text-xs text-slate-200 shadow-lg">
-          <div className="flex items-center gap-1.5 border-b border-slate-700 bg-slate-800 px-3 py-2">
-            <span className="h-2.5 w-2.5 rounded-full bg-rose-500" />
-            <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
-            <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
-            <span className="ml-2 font-mono text-[11px] text-slate-400">VS Code — smart-tracker</span>
-          </div>
-          <div className="grid min-h-[150px] grid-cols-12">
-            <div className="col-span-4 border-r border-slate-700 bg-slate-900/90 p-2.5">
-              <div className="mb-1.5 flex items-center gap-1 font-mono text-[10px] uppercase text-slate-400">
-                <FolderTree className="h-3 w-3" /> Файлы
+        <div className="overflow-hidden rounded-xl border border-neutral-800 bg-[#141413] text-xs text-neutral-200 shadow-2xl">
+          <div className="grid min-h-[260px] grid-cols-1 sm:grid-cols-12">
+            {/* Left sidebar (matching official Claude Desktop app) */}
+            <div className="border-b border-neutral-800 bg-[#181817] p-3 sm:col-span-4 sm:border-r sm:border-b-0">
+              <div className="mb-3 flex items-center justify-between">
+                <div className="flex gap-1.5">
+                  <span className="h-2.5 w-2.5 rounded-full bg-neutral-600" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-neutral-600" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-neutral-600" />
+                </div>
+                <div className="flex items-center gap-1 rounded-lg bg-neutral-900 p-0.5 text-[10px]">
+                  <span className="flex items-center gap-1 rounded px-1.5 py-0.5 text-neutral-400">
+                    <MessageSquare className="h-3 w-3" />
+                  </span>
+                  <span className="rounded bg-neutral-700/90 px-1.5 py-0.5 font-mono font-bold text-white">
+                    &lt;/&gt;
+                  </span>
+                </div>
               </div>
-              <div className="space-y-1 font-mono text-[11px]">
-                <div className="text-amber-300">spec.md</div>
-                <div className="rounded bg-indigo-600/30 px-1 text-indigo-200">checklist.md</div>
-                <div className="text-sky-300">test-cases.md</div>
-                <div className="text-slate-400">error-log.txt</div>
+
+              <div className="space-y-1 text-[11px] text-neutral-300">
+                <div className="flex items-center gap-2 rounded-md px-2 py-1 text-neutral-200">
+                  <span className="text-neutral-400">+</span> New
+                </div>
+                <div className="flex items-center justify-between rounded-md px-2 py-1">
+                  <span>Projects</span>
+                  <span className="rounded bg-sky-600/80 px-1.5 py-0.5 text-[9px] font-bold text-white">New</span>
+                </div>
+                <div className="px-2 py-1 text-neutral-400">Artifacts</div>
+                <div className="px-2 py-1 text-neutral-400">Customize</div>
+              </div>
+
+              <div className="mt-3 border-t border-neutral-800/80 pt-2.5">
+                <div className="px-2 text-[10px] font-medium text-neutral-500">Scheduled</div>
+                <div className="mt-1 truncate px-2 text-[11px] text-neutral-300">
+                  Еженедельный аудит чек-листа
+                </div>
+              </div>
+
+              <div className="mt-3 border-t border-neutral-800/80 pt-2.5">
+                <div className="px-2 text-[10px] font-medium text-neutral-500">Recents</div>
+                <div className="mt-1 space-y-1 text-[11px]">
+                  <div className="truncate rounded-md bg-neutral-800/90 px-2 py-1 text-white">
+                    • Проверка лимита кофе
+                  </div>
+                  <div className="truncate px-2 py-0.5 text-neutral-400">
+                    Аудит требований spec.md
+                  </div>
+                  <div className="truncate px-2 py-0.5 text-neutral-400">
+                    Баг при рестарте игры
+                  </div>
+                </div>
               </div>
             </div>
-            <div className="col-span-8 flex flex-col">
-              <div className="flex-1 border-b border-slate-700 p-2.5">
-                <div className="mb-1 flex items-center gap-1 font-mono text-[10px] uppercase text-slate-400">
-                  <FileCode2 className="h-3 w-3" /> Редактор · checklist.md
+
+            {/* Right agent workspace */}
+            <div className="flex flex-col justify-between p-4 sm:col-span-8">
+              <div>
+                <div className="mb-3 flex flex-wrap items-center gap-1.5 text-[11px]">
+                  <span className="font-semibold text-white">smart-tracker</span>
+                  <span className="text-neutral-500">/</span>
+                  <span className="text-neutral-400">Проверка лимита кофе</span>
                 </div>
-                <pre className="font-mono text-[11px] leading-relaxed text-emerald-300">
-                  {(slide.lines ?? ['# Чек-лист: Счётчик кофе', '- [ ] 0 чашек при старте', '- [ ] 3 чашки — норма']).join('\n')}
-                </pre>
+
+                <div className="ml-auto max-w-[92%] rounded-xl border border-sky-800/50 bg-[#142038] px-3 py-2 text-[11px] leading-relaxed text-sky-300">
+                  {slide.lines?.[0] ??
+                    'На 4-й чашке кофе не появляется предупреждение. Сверь @spec.md и @error-log.txt и обнови чек-лист.'}
+                </div>
+
+                <div className="mt-3 space-y-1.5 text-[11px] leading-relaxed text-neutral-300">
+                  <div className="text-neutral-400">
+                    Read 3 files, searched <span className="font-mono text-neutral-200">spec.md</span> &amp;{' '}
+                    <span className="font-mono text-neutral-200">error-log.txt</span> ›
+                  </div>
+                  <div className="text-neutral-400">
+                    Ran agent · Сверка сценариев с чек-листом
+                  </div>
+                  <div>
+                    Найдено расхождение: в <span className="rounded bg-neutral-800 px-1 py-0.5 font-mono text-[10px] text-neutral-200">spec.md</span>{' '}
+                    лимит 3 чашки, а в чек-листе пропущена проверка 4-й чашки.
+                  </div>
+                  <div className="pt-1 font-mono text-[11px]">
+                    <span className="text-neutral-400">Edited </span>
+                    <span className="font-semibold text-white">checklist.md</span>{' '}
+                    <span className="text-emerald-400">+6</span>{' '}
+                    <span className="text-rose-400">-1</span>
+                    <span className="text-neutral-500"> ›</span>
+                  </div>
+                </div>
               </div>
-              <div className="bg-slate-950 p-2.5">
-                <div className="flex items-center gap-1 font-mono text-[10px] uppercase text-violet-400">
-                  <Terminal className="h-3 w-3" /> Терминал
-                </div>
-                <div className="mt-1 font-mono text-[11px] text-slate-300">
-                  $ <span className="text-violet-300">{slide.highlight ?? 'claude'}</span>
+
+              <div className="mt-4 rounded-xl border border-neutral-800 bg-[#1c1c1a] px-3 py-2">
+                <div className="text-[11px] text-neutral-500">Describe a task or ask a question</div>
+                <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[10px] text-neutral-400">
+                  <div className="flex items-center gap-2">
+                    <span className="rounded bg-neutral-800 px-1.5 py-0.5 font-bold text-neutral-300">+</span>
+                    <span
+                      className={`rounded px-1.5 py-0.5 font-medium ${
+                        slide.highlight
+                          ? 'bg-amber-500/20 text-amber-300 ring-1 ring-amber-500/40'
+                          : 'text-neutral-300'
+                      }`}
+                    >
+                      {slide.highlight ?? 'Ask ⌄'}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-neutral-300">Opus</span>
+                    <span>High</span>
+                    <span className="h-3 w-3 rounded-full border-2 border-sky-500 border-t-neutral-700" />
+                  </div>
                 </div>
               </div>
             </div>

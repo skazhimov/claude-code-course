@@ -9,7 +9,7 @@ export interface DiagramNode {
 }
 
 export type CarouselVisual =
-  | 'vscode-layout'
+  | 'claude-app-layout'
   | 'terminal-first-run'
   | 'trust-dialog'
   | 'slash-menu'
